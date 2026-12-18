@@ -30,3 +30,10 @@ module "vault" {
   depends_on = [module.keda]
 }
 
+module "ingress" {
+  source = "./modules/ingress"
+  depends_on = [module.vault]
+}
+
+
+
