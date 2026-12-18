@@ -15,8 +15,18 @@ module "kong" {
   depends_on = [module.httpd]
 }
 
+module "argo-events" {
+  source = "./modules/argo-events"
+  depends_on = [module.kong]
+}
+
 module "keda" {
   source = "./modules/keda"
   depends_on = [module.kong]
+}
+
+module "vault" {
+  source = "./modules/vault"
+  depends_on = [module.keda]
 }
 
