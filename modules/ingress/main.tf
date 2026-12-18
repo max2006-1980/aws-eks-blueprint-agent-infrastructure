@@ -1,9 +1,8 @@
 
-
-resource "kubernetes_ingress_v1" "ingress_route_uptime" {
+resource "kubernetes_ingress_v1" "ingress_route_vault" {
   metadata {
-    name      = "ingress-route-uptime"
-    namespace = "default"
+    name      = "ingress-route-vault"
+    namespace = "vault"
 
     annotations = {
       "konghq.com/strip-path" = "false"
@@ -14,12 +13,12 @@ resource "kubernetes_ingress_v1" "ingress_route_uptime" {
     ingress_class_name = "kong"
 
     tls {
-      hosts       = ["uptime.crypterio.co"]
+      hosts       = ["vault.crypterio.co"]
       secret_name = "crt"
     }
 
     rule {
-      host = "uptime.crypterio.co"
+      host = "vault.crypterio.co"
 
       http {
         path {
@@ -28,10 +27,10 @@ resource "kubernetes_ingress_v1" "ingress_route_uptime" {
 
           backend {
             service {
-              name = "oneuptime-nginx"
+              name = "vault-ui"
 
               port {
-                number = 80
+                number = 8200
               }
             }
           }
