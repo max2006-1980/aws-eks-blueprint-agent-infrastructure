@@ -20,4 +20,3 @@ module "keda" {
   depends_on = [module.kong]
 }
 
-
