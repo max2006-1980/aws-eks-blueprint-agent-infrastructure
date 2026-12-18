@@ -1,4 +1,5 @@
 
+
 resource "kubernetes_secret_v1" "minio_root_credentials" {
   metadata {
     name      = "minio-root-credentials"
