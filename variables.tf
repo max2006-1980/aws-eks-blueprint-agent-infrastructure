@@ -19,6 +19,11 @@ variable "vpc_name" {
   type        = string
 }
 
+variable "igw_name" {
+  description = "Name of the Internet Gateway"
+  type        = string
+}
+
 variable "instance_types" {
   type    = list(string)
   default  = ["t3.medium"]
