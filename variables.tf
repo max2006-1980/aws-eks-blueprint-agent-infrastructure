@@ -14,6 +14,11 @@ variable "cluster_version" {
   default = "1.33"
 }
 
+variable "vpc_name" {
+  description = "Name of the AWS VPC"
+  type        = string
+}
+
 variable "instance_types" {
   type    = list(string)
   default  = ["t3.medium"]
