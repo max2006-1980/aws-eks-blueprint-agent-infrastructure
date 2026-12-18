@@ -1,4 +1,5 @@
 
+
 resource "kubernetes_ingress_v1" "ingress_route_uptime" {
   metadata {
     name      = "ingress-route-uptime"
