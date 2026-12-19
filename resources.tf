@@ -25,15 +25,18 @@ module "keda" {
   depends_on = [module.kong]
 }
 
-module "vault" {
-  source = "./modules/vault"
-  depends_on = [module.keda]
+module "langgraph" {
+  source = "./modules/langgraph"
+  depends_on = [
+    module.keda,
+    module.argo-events
+  ]
 }
 
-module "ingress" {
-  source = "./modules/ingress"
-  depends_on = [module.vault]
-}
+#module "ingress" {
+#  source = "./modules/ingress"
+#  depends_on = [module.vault]
+#}
 
 
 
