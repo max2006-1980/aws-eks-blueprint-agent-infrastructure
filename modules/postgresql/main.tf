@@ -29,8 +29,8 @@ resource "helm_release" "postgresql" {
       }
 
       auth = {
-        username = "n8n"
-        password = var.n8n_postgres_password
+        username = "postgres"
+        password = var.postgres_password
         database = "n8n"
       }
 
