@@ -24,6 +24,11 @@ variable "igw_name" {
   type        = string
 }
 
+variable "nat_name" {
+  description = "Name of the NAT Gateway"
+  type        = string
+}
+
 variable "instance_types" {
   type    = list(string)
   default  = ["t3.medium"]
